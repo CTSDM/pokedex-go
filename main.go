@@ -17,9 +17,10 @@ func loadData() *config {
 	pokeCache := pokecache.NewCache(10 * time.Second)
 	baseURL := "https://pokeapi.co/api/v2/location-area?offset=0&limit=20"
 	cfg := &config{
-		pokeClient: pokeClient,
-		pokeCache:  pokeCache,
-		next:       &baseURL,
+		pokeClient:    pokeClient,
+		pokeCache:     pokeCache,
+		next:          &baseURL,
+		pokemonCaught: map[string]pokeapi.Pokemon{},
 	}
 
 	return cfg

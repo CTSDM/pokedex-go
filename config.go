@@ -6,10 +6,11 @@ import (
 )
 
 type config struct {
-	next       *string
-	previous   *string
-	pokeClient pokeapi.Client
-	pokeCache  pokecache.Cache
+	next          *string
+	previous      *string
+	pokeClient    pokeapi.Client
+	pokeCache     pokecache.Cache
+	pokemonCaught map[string]pokeapi.Pokemon
 }
 
 func (c *config) SetNext(val *string) {

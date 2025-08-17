@@ -81,6 +81,11 @@ func getCommands() map[string]cliCommand {
 			description: "List all the pokemons located in the given area. Usage explore <area_name>",
 			callback:    commandExplore,
 		},
+		"catch": {
+			name:        "catch",
+			description: "Throws a pokeball to the given pokemon! Chances to capture the pokemon depends on its base experience.",
+			callback:    commandCatch,
+		},
 	}
 }
 
