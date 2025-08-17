@@ -7,8 +7,17 @@ import (
 	"strings"
 )
 
-func repl() {
+type cliCommand struct {
+	name        string
+	description string
+	callback    func(cfg *config) error
+}
+
+var commands map[string]cliCommand
+
+func repl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
+
 	for {
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
@@ -18,7 +27,7 @@ func repl() {
 			fmt.Println("Unkown command")
 			continue
 		} else {
-			err := command.callback()
+			err := command.callback(cfg)
 			if err != nil {
 				fmt.Println(err)
 			}
@@ -37,6 +46,16 @@ func getCommands() map[string]cliCommand {
 			name:        "help",
 			description: "Displays a help message",
 			callback:    commandHelp,
+		},
+		"map": {
+			name:        "map",
+			description: "Displays 20 different locations each time the command is called",
+			callback:    mapForward,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "Display previous 20 different locations each time the command is called",
+			callback:    mapBackward,
 		},
 	}
 }

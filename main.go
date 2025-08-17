@@ -1,13 +1,16 @@
 package main
 
-type cliCommand struct {
-	name        string
-	description string
-	callback    func() error
-}
+import (
+	"time"
 
-var commands map[string]cliCommand
+	"github.com/CTSDM/pokedex-golang/internal/pokeapi"
+)
 
 func main() {
-	repl()
+	pokeClient := pokeapi.NewClient(10 * time.Second)
+	cfg := &config{
+		pokeClient: pokeClient,
+	}
+
+	repl(cfg)
 }
