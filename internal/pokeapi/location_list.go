@@ -2,6 +2,7 @@ package pokeapi
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 )
 
@@ -19,6 +20,9 @@ func (c *Client) ListLocations(pageURL *string) (Location, error) {
 	res, err := c.httpClient.Do(req)
 	if err != nil {
 		return Location{}, err
+	}
+	if res.StatusCode >= 500 {
+		return Location{}, errors.New("something went wrong with the pokeapi server")
 	}
 	defer res.Body.Close()
 

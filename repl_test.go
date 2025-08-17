@@ -42,7 +42,7 @@ func TestCleanInput(t *testing.T) {
 }
 
 func TestCache(t *testing.T) {
-	t.Run("For URLs that are not cached, it should call the API and thus take some time", func(t *testing.T) {
+	t.Run("For map URLs that are not cached, it should call the API and thus take some time", func(t *testing.T) {
 		thresholdTime := 1 * time.Millisecond
 		cases := []struct {
 			input    []string
@@ -58,10 +58,36 @@ func TestCache(t *testing.T) {
 			},
 		}
 
-		// let's load the pokeapi cfg
-		cfg := loadData()
+		for _, c := range cases {
+			cfg := loadData()
+			for index, command := range c.input {
+				start := time.Now()
+				err := replMain(cfg, command)
+				assertError(t, err, nil)
+				got := time.Since(start) > thresholdTime
+				assertBool(t, got, c.expected[index])
+			}
+		}
+	})
+
+	t.Run("For explore URLs that are not cached, it should call the API and thus take some time", func(t *testing.T) {
+		thresholdTime := 1 * time.Millisecond
+		cases := []struct {
+			input    []string
+			expected []bool
+		}{
+			{
+				input:    []string{"explore mt-coronet-exterior-blizzard", "explore mt-coronet-exterior-blizzard"},
+				expected: []bool{true, false},
+			},
+			{
+				input:    []string{"explore mt-coronet-exterior-blizzard", "explore oreburgh-mine-1f"},
+				expected: []bool{true, true},
+			},
+		}
 
 		for _, c := range cases {
+			cfg := loadData()
 			for index, command := range c.input {
 				start := time.Now()
 				err := replMain(cfg, command)

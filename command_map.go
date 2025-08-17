@@ -3,11 +3,13 @@ package main
 import (
 	"errors"
 	"fmt"
+
+	"github.com/CTSDM/pokedex-golang/internal/pokeapi"
 )
 
 func mapCommand(endpoint *string, cfg *config) error {
 	// before calling the API endpoint, let's check the cache!
-	locationList, found, err := getFromCache(cfg, endpoint)
+	locationList, found, err := getFromCache[pokeapi.Location](cfg, endpoint)
 	if err != nil {
 		return err
 	}
@@ -22,6 +24,7 @@ func mapCommand(endpoint *string, cfg *config) error {
 			return err
 		}
 	}
+
 	cfg.SetNext(&locationList.Next)
 	cfg.SetPrevious(&locationList.Previous)
 

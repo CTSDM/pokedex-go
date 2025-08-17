@@ -10,7 +10,7 @@ import (
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(cfg *config) error
+	callback    func(cfg *config, optional []string) error
 }
 
 var commands map[string]cliCommand
@@ -29,18 +29,29 @@ func repl(cfg *config) {
 	}
 }
 
-func replMain(cfg *config, c string) error {
-	command, ok := getCommands()[c]
+func replMain(cfg *config, cliInput string) error {
+	mainCommand, options := getInputs(cliInput)
+	command, ok := getCommands()[mainCommand]
 	if !ok {
 		fmt.Println("Unkown command")
 		return nil
 	} else {
-		err := command.callback(cfg)
+		err := command.callback(cfg, options)
 		if err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+func getInputs(cliInput string) (string, []string) {
+	totalInputs := strings.Fields(cliInput)
+	if len(totalInputs) == 0 {
+		return "", []string{}
+	} else if len(totalInputs) == 1 {
+		return totalInputs[0], []string{}
+	}
+	return totalInputs[0], totalInputs[1:]
 }
 
 func getCommands() map[string]cliCommand {
@@ -58,12 +69,17 @@ func getCommands() map[string]cliCommand {
 		"map": {
 			name:        "map",
 			description: "Displays 20 different locations each time the command is called",
-			callback:    mapForward,
+			callback:    commandMapForward,
 		},
 		"mapb": {
 			name:        "mapb",
 			description: "Display previous 20 different locations each time the command is called",
-			callback:    mapBackward,
+			callback:    commandMapBackward,
+		},
+		"explore": {
+			name:        "explore",
+			description: "List all the pokemons located in the given area. Usage explore <area_name>",
+			callback:    commandExplore,
 		},
 	}
 }

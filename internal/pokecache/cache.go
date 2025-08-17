@@ -1,7 +1,6 @@
 package pokecache
 
 import (
-	"fmt"
 	"sync"
 	"time"
 )
@@ -49,7 +48,6 @@ func (c *Cache) reapLoop(interval time.Duration) {
 		for key, entry := range c.cache {
 			c.mu.Lock()
 			if time.Since(entry.createdAt) > interval {
-				fmt.Println("CLEANING THE CACHE", key)
 				delete(c.cache, key)
 			}
 			c.mu.Unlock()
