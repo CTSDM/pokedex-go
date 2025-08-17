@@ -31,7 +31,6 @@ func commandCatch(cfg *config, options []string) error {
 }
 
 func tryCatch(pokemonBaseExperience int) bool {
-	fmt.Println(pokemonBaseExperience)
 	randomNumber := rand.Float64() * 310
 	val := float64(pokemonBaseExperience)
 
