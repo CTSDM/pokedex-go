@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-func (c *Client) ListPokemon(area string) (Explore, error) {
+func (c *Client) ListExplore(area string) (Explore, error) {
 	url := BASE_URL + "/location-area/" + area
 
 	req, err := http.NewRequest("GET", url, nil)

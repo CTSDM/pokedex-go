@@ -18,7 +18,7 @@ func commandExplore(cfg *config, options []string) error {
 		return err
 	}
 	if !found {
-		exploreResponse, err = cfg.pokeClient.ListPokemon(areaName)
+		exploreResponse, err = cfg.pokeClient.ListExplore(areaName)
 		if err != nil {
 			return err
 		}
