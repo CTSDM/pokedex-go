@@ -7,7 +7,7 @@ import (
 	"github.com/CTSDM/pokedex-golang/internal/pokeapi"
 )
 
-func mapCommand(endpoint *string, cfg *config) error {
+func mapCommand(cfg *config, endpoint *string) error {
 	// before calling the API endpoint, let's check the cache!
 	locationList, found, err := getFromCache[pokeapi.Location](cfg, endpoint)
 	if err != nil {
@@ -37,7 +37,7 @@ func mapCommand(endpoint *string, cfg *config) error {
 
 func commandMapForward(cfg *config, options []string) error {
 	endpoint := cfg.GetNext()
-	err := mapCommand(endpoint, cfg)
+	err := mapCommand(cfg, endpoint)
 	if err != nil {
 		return err
 	}
@@ -49,7 +49,7 @@ func commandMapBackward(cfg *config, options []string) error {
 	if endpoint == nil || *endpoint == "" {
 		return errors.New("you're on the first page.")
 	}
-	err := mapCommand(endpoint, cfg)
+	err := mapCommand(cfg, endpoint)
 	if err != nil {
 		return err
 	}
