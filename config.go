@@ -1,11 +1,15 @@
 package main
 
-import "github.com/CTSDM/pokedex-golang/internal/pokeapi"
+import (
+	"github.com/CTSDM/pokedex-golang/internal/pokeapi"
+	"github.com/CTSDM/pokedex-golang/internal/pokecache"
+)
 
 type config struct {
 	next       *string
 	previous   *string
 	pokeClient pokeapi.Client
+	pokeCache  pokecache.Cache
 }
 
 func (c *config) SetNext(val *string) {

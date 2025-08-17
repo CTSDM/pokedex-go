@@ -22,17 +22,25 @@ func repl(cfg *config) {
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
 
-		command, ok := getCommands()[scanner.Text()]
-		if !ok {
-			fmt.Println("Unkown command")
-			continue
-		} else {
-			err := command.callback(cfg)
-			if err != nil {
-				fmt.Println(err)
-			}
+		err := replMain(cfg, scanner.Text())
+		if err != nil {
+			fmt.Println(err)
 		}
 	}
+}
+
+func replMain(cfg *config, c string) error {
+	command, ok := getCommands()[c]
+	if !ok {
+		fmt.Println("Unkown command")
+		return nil
+	} else {
+		err := command.callback(cfg)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func getCommands() map[string]cliCommand {

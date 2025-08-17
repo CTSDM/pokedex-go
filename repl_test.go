@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"testing"
+	"time"
+)
 
 func TestCleanInput(t *testing.T) {
 	cases := []struct {
@@ -35,5 +38,53 @@ func TestCleanInput(t *testing.T) {
 				t.Errorf("got %q, want %q, words dont match", word, expectedWord)
 			}
 		}
+	}
+}
+
+func TestCache(t *testing.T) {
+	t.Run("For URLs that are not cached, it should call the API and thus take some time", func(t *testing.T) {
+		thresholdTime := 1 * time.Millisecond
+		cases := []struct {
+			input    []string
+			expected []bool
+		}{
+			{
+				input:    []string{"map", "map"},
+				expected: []bool{true, true},
+			},
+			{
+				input:    []string{"map", "map", "mapb"},
+				expected: []bool{true, true, false},
+			},
+		}
+
+		// let's load the pokeapi cfg
+		cfg := loadData()
+
+		for _, c := range cases {
+			for index, command := range c.input {
+				start := time.Now()
+				err := replMain(cfg, command)
+				assertError(t, err, nil)
+				got := time.Since(start) > thresholdTime
+				assertBool(t, got, c.expected[index])
+			}
+		}
+	})
+}
+
+func assertError(t testing.TB, got, want error) {
+	t.Helper()
+
+	if got != want {
+		t.Errorf("err: %q, want %q", got, want)
+	}
+}
+
+func assertBool(t testing.TB, got, want bool) {
+	t.Helper()
+
+	if got != want {
+		t.Errorf("got %v, want %v", got, want)
 	}
 }
